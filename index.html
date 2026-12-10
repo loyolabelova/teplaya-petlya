@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow" data-publish>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тёплая Петля — вязаные вещи ручной работы</title>
+<meta name="description" content="Мохеровые кардиганы, шапки, свитера и детские вещи ручной вязки. Вяжем на заказ в вашем размере и цвете.">
+<link rel="icon" href="assets/logo-mark.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;700&display=swap">
+<style>
+  :root{
+    --blush:#E8D5B0;   /* фон: светлый кэмел, жёлто-коричневый */
+    --rose:#DCC398;    /* спокойные блоки: карамель */
+    --plum:#2B2118;    /* текст: тёмный шоколад */
+    --kraft:#F6EAD2;   /* бирки: светлый картон */
+    --kraft-d:#B08A5A; /* край бирки */
+    --scarlet:#C8282E; /* кнопки */
+    --white:#FBF4E6;
+    --f-head:"Unbounded",Arial,sans-serif;
+    --f-body:"Golos Text",Arial,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--blush);color:var(--plum);font:400 1.0625rem/1.6 var(--f-body)}
+  img{max-width:100%;display:block}
+  h1,h2,h3{font-family:var(--f-head);font-weight:700;margin:0;letter-spacing:-.02em}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  .section{padding:96px 0}
+  .section h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;margin-bottom:14px}
+  .lead{max-width:54ch;margin:0 0 44px;font-size:1.125rem}
+
+  .btn{display:inline-block;font:700 1rem var(--f-body);text-decoration:none;color:#fff;background:var(--scarlet);padding:.85em 1.7em;border-radius:8px;border:2px solid var(--scarlet);transition:background .2s}
+  .btn:hover{background:#A51E23;border-color:#A51E23}
+  .btn--line{background:transparent;color:inherit;border-color:currentColor}
+  .btn--line:hover{background:rgba(255,255,255,.12);border-color:currentColor}
+
+  /* бирка: срезанные верхние углы, дырочка, нитка */
+  .tag{position:relative;background:var(--kraft);color:var(--plum);padding:30px 18px 16px;
+    clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%,0 16px)}
+  .tag::before{content:"";position:absolute;top:10px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;
+    background:var(--blush);box-shadow:inset 0 0 0 2px var(--kraft-d)}
+  .tag-wrap{position:relative}
+  .tag-wrap::before{content:"";position:absolute;left:50%;bottom:calc(100% - 16px);width:2px;height:46px;background:var(--plum);opacity:.55;transform-origin:bottom}
+
+  /* шапка */
+  .top{position:sticky;top:0;z-index:10;background:rgba(232,213,176,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--rose)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;font:700 1.05rem var(--f-head);text-decoration:none;letter-spacing:-.02em}
+  .brand img{width:32px;height:32px}
+  .top nav{display:flex;align-items:center;gap:24px}
+  .top nav a:not(.btn){text-decoration:none;font-weight:500}
+  .top nav a:not(.btn):hover{color:var(--scarlet)}
+  .top .btn{padding:.5em 1.2em;font-size:.95rem}
+  @media(max-width:760px){.top nav a:not(.btn){display:none}}
+
+  /* главный экран */
+  .hero{padding:48px 0 72px}
+  .hero h1{font-size:clamp(2.3rem,5.6vw,4.4rem);line-height:1.04;max-width:16ch}
+  .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap;margin:22px 0 36px}
+  .hero-row p{font-size:1.15rem;max-width:44ch;margin:0}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* лента цветов из первой версии: раскрытая панель 4:5, как фото, подпись — бирка */
+  .strip{--h:min(74vh,660px);display:flex;gap:10px;height:var(--h);min-height:420px}
+  .panel{position:relative;flex:1 1 0;min-width:0;padding:0;border:0;overflow:hidden;cursor:pointer;color:#fff;text-align:left;font:inherit;
+    background:var(--rose);border-radius:28px 28px 6px 6px;transition:flex-basis .6s cubic-bezier(.3,.7,.2,1)}
+  .panel[aria-expanded="true"]{flex:0 0 min(calc(var(--h) * .8),72%);cursor:default;overflow:visible}
+  .panel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+  .panel .name{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px;border-radius:inherit;
+    background:linear-gradient(to top,rgba(43,33,24,.72),rgba(43,33,24,0) 55%);font:700 1.05rem var(--f-head)}
+  .panel .name span{writing-mode:vertical-rl;transform:rotate(180deg)}
+  .panel[aria-expanded="true"] .name{display:none}
+  .panel .tag-wrap{display:none;position:absolute;z-index:2;left:22px;bottom:22px;width:min(240px,70%);transform-origin:50% 0}
+  .panel[aria-expanded="true"] .tag-wrap{display:block;animation:swing 2s cubic-bezier(.3,.6,.3,1) .25s both}
+  .panel .tag{font-size:.95rem;line-height:1.35}
+  .panel .tag b{display:block;font:700 1rem var(--f-head);margin-bottom:5px}
+  .strip-note{margin:16px 0 0;font-size:.95rem}
+  @keyframes swing{0%{transform:rotate(12deg)}35%{transform:rotate(-7deg)}65%{transform:rotate(3deg)}100%{transform:rotate(-2deg)}}
+  @media(max-width:640px){
+    .strip{--h:calc((100vw - 40px) * .95);min-height:0;gap:6px}
+    .panel{border-radius:20px 20px 6px 6px}
+    .panel .name{font-size:.9rem}
+    .panel .tag-wrap{left:12px;bottom:12px;width:78%}
+    .panel .tag{font-size:.85rem;padding:26px 12px 12px}
+  }
+
+  /* каталог */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 48px}
+  .filter{font:500 .98rem var(--f-body);padding:.5em 1.1em;border-radius:8px;border:1.5px solid var(--plum);background:transparent;color:var(--plum);cursor:pointer}
+  .filter[aria-pressed="true"]{background:var(--plum);color:var(--blush)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:72px 32px}
+  .product{margin:0;position:relative}
+  .product[hidden]{display:none}
+  .product img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:var(--rose)}
+  .product .tag-wrap{width:78%;margin:-38px 0 0 14px;transform:rotate(-2.5deg)}
+  .product:nth-child(even) .tag-wrap{margin-left:auto;margin-right:14px;transform:rotate(2deg)}
+  .product .tag-wrap::before{height:30px}
+  .product h3{font-size:1rem;line-height:1.25;margin-bottom:4px}
+  .product p{margin:0 0 8px;font-size:.92rem}
+  .product a{font-weight:700;font-size:.95rem;text-underline-offset:3px}
+  .product a:hover{color:var(--scarlet)}
+
+  /* уход */
+  .care{background:var(--plum);color:var(--blush)}
+  .care .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+  .care ul{list-style:none;margin:0;padding:0}
+  .care li{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(232,213,176,.25)}
+  .care li:first-child{border-top:1px solid rgba(232,213,176,.25)}
+  .care svg{width:56px;height:56px;stroke:var(--kraft);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .care svg text{fill:var(--kraft);stroke:none;font:700 13px var(--f-body)}
+  .care b{display:block;font-weight:700}
+  @media(max-width:860px){.care .wrap{grid-template-columns:1fr;gap:28px}}
+
+  /* пряжа */
+  .yarn .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .yarn img{border-radius:6px;width:100%;aspect-ratio:1/1;object-fit:cover}
+  .yarn dl{margin:24px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px}
+  .yarn dt{font:700 .95rem var(--f-head)}
+  .yarn dd{margin:0}
+  @media(max-width:860px){.yarn .wrap{grid-template-columns:1fr;gap:32px}}
+
+  /* заказ */
+  .steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}
+  .steps li{counter-increment:s}
+  .steps li::before{content:counter(s);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2px solid var(--plum);font:700 1.2rem var(--f-head);margin-bottom:14px}
+  .steps h3{font-size:1.05rem;margin-bottom:6px}
+  .steps p{margin:0}
+
+  /* отзывы */
+  .reviews{background:var(--rose)}
+  .rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:56px 32px}
+  .review{margin:0}
+  .review blockquote{margin:0 0 18px;background:var(--white);padding:24px;border-radius:6px;font-size:1.05rem}
+  .review figcaption{display:flex;align-items:center;gap:12px}
+  .review figcaption img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+  .review b{display:block}
+  .review span{font-size:.92rem}
+
+  /* контакты */
+  .contact{text-align:center}
+  .contact .tag-wrap{display:inline-block;width:min(560px,100%);margin-top:30px}
+  .contact .tag{padding:48px 32px 36px}
+  .contact h2{font-size:clamp(1.6rem,4vw,2.4rem)}
+  .contact .lead{margin:12px auto 26px}
+  .links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .contact .btn--line{color:var(--plum)}
+  footer{padding:28px 0;text-align:center;font-size:.92rem;border-top:1px solid var(--rose)}
+
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.panel,.panel .tag-wrap{transition:none;animation:none!important}.panel .tag-wrap{transform:rotate(-2deg)}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo-mark.svg" alt="">Тёплая Петля</a>
+    <nav aria-label="Основное меню">
+      <a href="#catalog">Каталог</a>
+      <a href="#care">Уход</a>
+      <a href="#order">Как заказать</a>
+      
+      <a class="btn" href="#contact">Написать</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Связано вручную под ваш размер и цвет</h1>
+      <div class="hero-row">
+        <p>Мохеровые кардиганы, шапки, свитера и детские вещи. Каждую вещь вяжем по вашим меркам и отдаём с биркой по уходу.</p>
+        <div class="cta">
+          <a class="btn" href="#catalog">Смотреть изделия</a>
+          <a class="btn btn--line" href="#order">Как заказать</a>
+        </div>
+      </div>
+
+      <div class="strip">
+        <button class="panel" aria-expanded="false">
+          <img src="assets/img/3.jpg" alt="Серо-голубой мохеровый кардиган с поясом">
+          <span class="name"><span>Туман</span></span>
+          <span class="tag-wrap"><span class="tag" style="display:block"><b>Кардиган «Туман»</b>Серо-голубой мохер, пояс-завязка.</span></span>
+        </button>
+        <button class="panel" aria-expanded="false">
+          <img src="assets/img/11.jpg" alt="Горчичный мохеровый кардиган с поясом">
+          <span class="name"><span>Горчица</span></span>
+          <span class="tag-wrap"><span class="tag" style="display:block"><b>Кардиган «Горчица»</b>Мохер, свободный крой, пояс.</span></span>
+        </button>
+        <button class="panel" aria-expanded="true">
+          <img src="assets/img/17.jpg" alt="Красный кардиган с пуговицами-сердечками">
+          <span class="name"><span>Алый</span></span>
+          <span class="tag-wrap"><span class="tag" style="display:block"><b>Кардиган «Алый»</b>Шёлк-мохер, пуговицы-сердечки.</span></span>
+        </button>
+        <button class="panel" aria-expanded="false">
+          <img src="assets/img/10.jpg" alt="Коралловый кардиган с поясом">
+          <span class="name"><span>Коралл</span></span>
+          <span class="tag-wrap"><span class="tag" style="display:block"><b>Кардиган «Коралл»</b>Мохер с блестящей нитью.</span></span>
+        </button>
+        <button class="panel" aria-expanded="false">
+          <img src="assets/img/1.jpg" alt="Крупный план ажурной вязки шалфейного цвета">
+          <span class="name"><span>Шалфей</span></span>
+          <span class="tag-wrap"><span class="tag" style="display:block"><b>Ажурная вязка</b>Хлопок цвета шалфея.</span></span>
+        </button>
+      </div>
+      <p class="strip-note">Нажмите на цвет, чтобы посмотреть изделие. Любую модель свяжем в другом цвете.</p>
+    </div>
+  </section>
+
+  <section class="section" id="catalog">
+    <div class="wrap">
+      <h2>Готовые работы</h2>
+      <p class="lead">Эти вещи уже связаны. Любую из них повторим в вашем размере и цвете.</p>
+
+      <div class="filters" role="group" aria-label="Категории">
+        <button class="filter" data-f="all" aria-pressed="true">Все</button>
+        <button class="filter" data-f="cardigan" aria-pressed="false">Кардиганы</button>
+        <button class="filter" data-f="knit" aria-pressed="false">Свитера и топы</button>
+        <button class="filter" data-f="acc" aria-pressed="false">Шапки и аксессуары</button>
+        <button class="filter" data-f="kids" aria-pressed="false">Детям</button>
+      </div>
+
+      <div class="grid">
+        <figure class="product" data-c="cardigan"><img src="assets/img/11.jpg" alt="Горчичный кардиган с поясом" loading="lazy"><div class="tag-wrap"><div class="tag"><h3>Кардиган «Горчица»</h3><p>Мохер, свободный крой, пояс.</p><a href="#contact">Заказать</a></div></div></figure>
+        <figure class="product" data-c="cardigan"><img src="assets/img/3.jpg" alt="Серо-голубой кардиган" loading="lazy"><div class="tag-wrap"><div class="tag"><h3>Кардиган «Туман»</h3><p>Серо-голубой мохер с поясом.</p><a href="#contact">Заказать</a></div></div></figure>
+        <figure class="product" data-c="cardigan"><img src="assets/img/10.jpg" alt="Коралловый кардиган" loading="lazy"><div class="tag-wrap"><div class="tag"><h3>Кардиган «Коралл»</h3><p>Мохер с блестящей нитью.</p><a href="#contact">Заказать</a></div></div></figure>
+        <figure class="product" data-c="knit"><img src="assets/img/4.jpg" alt="Свитер в три цвета" loading="lazy"><div class="tag-wrap"><div class="tag"><h3>Свитер «Три цвета»</h3><p>Свободный крой, цветные блоки.</p><a href="#contact">Заказать</a></div></div></figure>
+        <figure class="product" data-c="knit"><img src="assets/img/13.jpg" alt="Розовый летний топ" loading="lazy"><div class="tag-wrap"><div class="tag"><h3>Летний топ</h3><p>Короткий рукав, узор из бусин.</p><a href="#contact">Заказать</a></div></div></figure>
+        <figure class="product" data-c="acc"><img src="assets/img/5.jpg" alt="Зелёная шапка бини" loading="lazy"><div class="tag-wrap"><div class="tag"><h3>Шапка бини</h3><p>Резинка с отворотом.</p><a href="#contact">Заказать</a></div></div></figure>
+        <figure class="product" data-c="acc"><img src="assets/img/7.jpg" alt="Шапка и митенки" loading="lazy"><div class="tag-wrap"><div class="tag"><h3>Шапка и митенки</h3><p>Комплект на холодную осень.</p><a href="#contact">Заказать</a></div></div></figure>
+        <figure class="product" data-c="acc"><img src="assets/img/8.jpg" alt="Банданы крючком" loading="lazy"><div class="tag-wrap"><div class="tag"><h3>Банданы крючком</h3><p>Ажурные и плотные.</p><a href="#contact">Заказать</a></div></div></figure>
+        <figure class="product" data-c="kids"><img src="assets/img/12.jpg" alt="Детский чепчик с пайетками" loading="lazy"><div class="tag-wrap"><div class="tag"><h3>Чепчик с пайетками</h3><p>Пушистая пряжа, завязки.</p><a href="#contact">Заказать</a></div></div></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section care" id="care">
+    <div class="wrap">
+      <div>
+        <h2>Как ухаживать за вязаной вещью</h2>
+        <p class="lead">Эти правила есть на бирке каждого изделия. Если их соблюдать, вещь прослужит много лет и не потеряет форму.</p>
+      </div>
+      <ul>
+        <li>
+          <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M6 20h44l-5 26H11z"/><path d="M6 20c4-4 8-4 11 0s7 4 11 0 7-4 11 0 7 4 11 0"/><text x="28" y="40" text-anchor="middle">30°</text></svg>
+          <div><b>Ручная стирка до 30°</b>В прохладной воде со средством для шерсти. Не трите и не выкручивайте.</div>
+        </li>
+        <li>
+          <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="10" width="40" height="36" rx="3"/><path d="M14 28h28"/></svg>
+          <div><b>Сушить на горизонтальной поверхности</b>Разложите вещь на полотенце и расправьте по форме.</div>
+        </li>
+        <li>
+          <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="8" width="40" height="40" rx="3"/><circle cx="28" cy="28" r="12"/><path d="M10 10l36 36M46 10L10 46"/></svg>
+          <div><b>Не сушить в машине</b>От барабана мохер сваливается, а вещь садится.</div>
+        </li>
+        <li>
+          <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M10 40h36l-4-16H22c-6 0-10 6-12 16z"/><circle cx="28" cy="33" r="1.5"/></svg>
+          <div><b>Гладить нельзя</b>Если нужно освежить вещь, держите отпариватель на расстоянии.</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section yarn" id="yarn">
+    <div class="wrap">
+      <img src="assets/img/16.jpg" alt="Красный шарф из мохера и пряжа Lana Gatto Silk Mohair" loading="lazy">
+      <div>
+        <h2>Из чего мы вяжем</h2>
+        <p>Кардиганы вяжем из итальянского шёлк-мохера Lana Gatto. Для остальных вещей пряжу подбираем под сезон.</p>
+        <dl>
+          <dt>Мохер и шёлк</dt><dd>Лёгкие вещи с мягким ворсом</dd>
+          <dt>Меринос</dt><dd>Шапки и тёплые свитера</dd>
+          <dt>Хлопок</dt><dd>Летние топы и банданы</dd>
+          <dt>Нить с блеском</dt><dd>Нарядные вещи</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="order">
+    <div class="wrap">
+      <h2>Как заказать</h2>
+      <p class="lead">Мы согласуем каждую деталь, чтобы вещь села точно по фигуре.</p>
+      <ol class="steps">
+        <li><h3>Выберите модель</h3><p>Из каталога или пришлите фото вещи, которую хотите.</p></li>
+        <li><h3>Согласуйте детали</h3><p>Размер, длину, цвет и пуговицы. Назовём срок и стоимость.</p></li>
+        <li><h3>Мы вяжем</h3><p>Присылаем фото на разных этапах работы.</p></li>
+        <li><h3>Получите посылку</h3><p>С биркой по уходу. Отправляем по всей России.</p></li>
+      </ol>
+    </div>
+  </section>
+
+
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <div class="tag-wrap"><div class="tag">
+        <h2>Напишите, что хотите связать</h2>
+        <p class="lead">Демонстрационная версия сайта. Приём заказов через эту страницу не подключён.</p>
+      </div></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="y">2026</span> Тёплая Петля</div></footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const panels = document.querySelectorAll('.panel');
+  panels.forEach(p => p.addEventListener('click', () =>
+    panels.forEach(o => o.setAttribute('aria-expanded', o === p))));
+
+  const filters = document.querySelectorAll('.filter'), items = document.querySelectorAll('.product');
+  filters.forEach(f => f.addEventListener('click', () => {
+    filters.forEach(o => o.setAttribute('aria-pressed', o === f));
+    items.forEach(c => c.hidden = f.dataset.f !== 'all' && c.dataset.c !== f.dataset.f);
+  }));
+</script>
+</body>
+</html>
